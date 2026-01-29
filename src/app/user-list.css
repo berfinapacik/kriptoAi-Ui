@@ -1,0 +1,66 @@
+.home-container {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.list-card {
+  background: white;
+  padding: 2rem;
+  border-radius: 15px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+  width: 100%;
+  max-width: 900px;
+  text-align: center;
+}
+
+.title {
+  color: #764ba2;
+  margin-bottom: 20px;
+  font-size: 24px;
+}
+
+.table-container {
+  overflow-x: auto; /* Mobilde tablonun kaydırılabilmesi için */
+}
+
+.user-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 20px;
+}
+
+.user-table th {
+  background-color: #f8f9fa;
+  color: #764ba2;
+  padding: 12px;
+  border-bottom: 2px solid #667eea;
+}
+
+.user-table td {
+  padding: 12px;
+  border-bottom: 1px solid #eee;
+  color: #333;
+}
+
+.user-table tr:hover {
+  background-color: #f1f1f1;
+}
+
+.btn-back {
+  background-color: #764ba2;
+  color: white;
+  border: none;
+  padding: 10px 25px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+.btn-back:hover {
+  background-color: #667eea;
+}
