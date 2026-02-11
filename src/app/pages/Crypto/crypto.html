@@ -1,0 +1,74 @@
+
+<div class="crypto-page">
+  <div class="header-container">
+    <h1>Canlı Kripto Verileri</h1>
+    <p>Piyasadaki en güncel 100 varlık listeleniyor</p>
+  </div>
+
+  <div class="table-wrapper">
+    <table class="crypto-table">
+      <thead>
+        <tr>
+          <th>Sıra</th>
+          <th>Kripto Para</th>
+          <th>Sembol</th>
+          <th>Fiyat</th>
+          <th>24s Değişim</th>
+          <th>1sa Değişim</th> 
+          <th>7g Değişim</th>  
+          <th>Hacim</th>       
+          <th>Piyasa Değeri</th>
+        </tr>
+      </thead>
+  
+      <tbody>
+        <tr *ngFor="let coin of cryptos; let i = index" 
+            (click)="openDetail(coin)" 
+            class="crypto-row" 
+            style="cursor: pointer;">
+          
+          <td class="index-cell">{{ i + 1 }}</td>
+          <td class="name-cell">
+            <img [src]="coin.imageUrl" [alt]="coin.name" class="coin-logo">
+            <span class="full-name">{{ coin.name }}</span>
+          </td>
+          <td class="symbol-cell">{{ coin.symbol | uppercase }}</td>
+          <td class="price-cell">{{ coin.currentPrice | currency:'USD' }}</td>
+          
+          <td [style.color]="coin.priceChangePercentage24h > 0 ? 'green' : 'red'">
+            {{ coin.priceChangePercentage24h | number:'1.2-2' }}%
+          </td>
+
+          <td [style.color]="coin.priceChangePercentage1h > 0 ? 'green' : 'red'">
+            {{ coin.priceChangePercentage1h | number:'1.2-2' }}%
+          </td>
+          
+          <td [style.color]="coin.priceChangePercentage7d > 0 ? 'green' : 'red'">
+            {{ coin.priceChangePercentage7d | number:'1.2-2' }}%
+          </td>
+
+          <td>{{ coin.totalVolume | number }}</td>
+          <td>{{ coin.marketCap | number }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="modal-overlay" *ngIf="selectedCoin" (click)="closeDetail()">
+  <div class="modal-content" (click)="$event.stopPropagation()">
+    <span class="close-button" (click)="closeDetail()">&times;</span>
+    
+    <div class="modal-header">
+      <img [src]="selectedCoin.imageUrl" [alt]="selectedCoin.name">
+      <h2>{{ selectedCoin.name }} ({{ selectedCoin.symbol | uppercase }})</h2>
+    </div>
+
+    <div class="modal-body">
+      <div class="detail-item"><strong>Anlık Fiyat:</strong> {{ selectedCoin.currentPrice | currency }}</div>
+      <div class="detail-item"><strong>Piyasa Değeri:</strong> {{ selectedCoin.marketCap | number }}</div>
+      <div class="detail-item"><strong>24s Hacim:</strong> {{ selectedCoin.totalVolume | number }}</div>
+      <div class="detail-item"><strong>7 Günlük Değişim:</strong> {{ selectedCoin.priceChangePercentage7d }}%</div>
+    </div>
+  </div>
+</div>

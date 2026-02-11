@@ -1,0 +1,124 @@
+.crypto-page {
+  padding: 40px 20px;
+  background-color: #f4f7f6;
+  min-height: 100vh;
+  /* Kaydırma sorunu devam ederse burayı kontrol et */
+  height: auto !important; 
+  overflow-y: auto !important;
+}
+
+.header-container {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.table-wrapper {
+  max-width: 1100px;
+  margin: 0 auto;
+  background: white;
+  border-radius: 15px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+  overflow: hidden;
+}
+
+.crypto-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.crypto-table thead {
+  background-color: #673ab7;
+  color: white;
+}
+
+.crypto-table th {
+  padding: 18px;
+  text-align: left;
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+}
+
+.crypto-table td {
+  padding: 15px 18px;
+  border-bottom: 1px solid #eee;
+  vertical-align: middle;
+}
+
+/* 🚨 Resim Boyutu Ayarı */
+.coin-logo {
+  width: 32px;
+  height: 32px;
+  margin-right: 12px;
+  vertical-align: middle;
+}
+
+.name-cell {
+  display: flex;
+  align-items: center;
+  font-weight: 600;
+  color: #2c3e50;
+}
+
+.symbol-cell {
+  color: #7f8c8d;
+  font-weight: bold;
+}
+
+.price-cell {
+  font-family: 'Roboto Mono', monospace;
+  font-weight: 600;
+  color: #2c3e50;
+}
+
+/* Fiyat Değişim Renkleri */
+.change-cell {
+  font-weight: bold;
+}
+
+.positive {
+  color: #27ae60;
+}
+
+.negative {
+  color: #e74c3c;
+}
+
+.crypto-table tbody tr:hover {
+  background-color: #f9f9ff;
+}
+.modal-overlay {
+  position: fixed; /* Sayfayı kaydırsan da sabit kalır */
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.8); /* Arkayı iyice karartalım */
+  display: flex; /* İçeriği ortalamak için şart */
+  justify-content: center;
+  align-items: center;
+  z-index: 9999; /* Tablonun ve header'ın üstüne çıkması için çok yüksek bir değer */
+}
+
+.modal-content {
+  background: white;
+  padding: 40px;
+  border-radius: 20px;
+  min-width: 400px;
+  color: #333;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+}
+.crypto-row {
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.crypto-row:hover {
+  background-color: #f1f1f1 !important; /* Üzerine gelince renk değişsin */
+}
+
+/* Modalın en üstte göründüğünden emin olalım */
+.modal-overlay {
+  z-index: 9999 !important;
+  display: flex !important;
+}

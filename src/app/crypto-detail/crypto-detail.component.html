@@ -1,0 +1,52 @@
+<div class="container mt-4" *ngIf="coin">
+  <button class="btn btn-outline-secondary mb-4" (click)="goBack()">
+    ← Kripto Paralar Listesine Dön
+  </button>
+
+  <div class="row">
+    <div class="col-md-4">
+      <div class="coin-header d-flex align-items-center mb-3">
+        <img [src]="coin.imageUrl" [alt]="coin.name" class="coin-logo me-3">
+        <div>
+          <h2 class="mb-0">{{ coin.name }}</h2>
+          <span class="badge bg-light text-dark">{{ coin.symbol | uppercase }}</span>
+        </div>
+      </div>
+
+      <div class="price-section mb-4">
+        <h1 class="display-5 fw-bold">{{ coin.currentPrice | currency:'USD':'symbol':'1.2-2' }}</h1>
+        <p [ngClass]="coin.priceChangePercentage24h >= 0 ? 'text-success' : 'text-danger'">
+          {{ coin.priceChangePercentage24h | number:'1.2-2' }}% (24s)
+        </p>
+      </div>
+
+      <div class="stats-list">
+        <div class="d-flex justify-content-between border-bottom py-2">
+          <span class="text-muted">Piyasa Değeri</span>
+          <span class="fw-bold">{{ coin.marketCap | currency:'USD':'symbol':'1.0-0' }}</span>
+        </div>
+        <div class="d-flex justify-content-between border-bottom py-2">
+          <span class="text-muted">24 Saatlik Hacim</span>
+          <span class="fw-bold">{{ coin.totalVolume | currency:'USD':'symbol':'1.0-0' }}</span>
+        </div>
+        <div class="d-flex justify-content-between border-bottom py-2">
+          <span class="text-muted">Dolaşımdaki Arz</span>
+          <span class="fw-bold">{{ coin.circulatingSupply | number }} {{ coin.symbol | uppercase }}</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-8">
+      <div class="chart-placeholder card p-5 text-center bg-light">
+        <h4 class="text-muted">Fiyat Grafiği Çok Yakında!</h4>
+        <p>Buraya Java backend'inden gelen geçmiş verilerle bir grafik çizeceğiz.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="container text-center mt-5" *ngIf="!coin">
+  <div class="spinner-border text-primary" role="status">
+    <span class="visually-hidden">Yükleniyor...</span>
+  </div>
+</div>

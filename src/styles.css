@@ -1,1 +1,15 @@
 /* You can add global styles to this file, and also import other style files */
+/* Tüm projeyi kaydırmaya zorla */
+html, body {
+  height: auto !important;
+  min-height: 100vh !important;
+  overflow-y: auto !important; /* Dikey kaydırmayı zorla açar */
+  overflow-x: hidden !important;
+}
+
+/* Angular'ın ana etiketini serbest bırak */
+app-root {
+  display: block;
+  height: auto !important;
+  min-height: 100vh;
+}

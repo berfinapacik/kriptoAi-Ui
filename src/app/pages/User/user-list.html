@@ -1,0 +1,61 @@
+<div class="home-container">
+  <div class="list-card">
+    <h2 class="title">Sistemdeki Kullanıcılar</h2>
+    
+    <div class="table-container">
+      <table class="user-table">
+        <thead>
+          <tr>
+            <th>Ad</th>
+            <th>Soyad</th>
+            <th>E-posta</th>
+            <th style="text-align: center;">İşlemler</th> </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let user of users">
+            <td>{{ user.name }}</td>
+            <td>{{ user.surname }}</td>
+            <td>{{ user.email }}</td>
+            <td style="text-align: center;">
+              <button (click)="editUser(user)" class="btn-edit" style="margin-right: 8px;">
+                Düzenle
+              </button>
+              <button (click)="deleteUser(user.id)" class="btn-delete">
+                Sil
+              </button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="button-group">
+      <button routerLink="/" class="btn-back">Ana Sayfaya Dön</button>
+    </div>
+  </div>
+</div>
+<div class="modal-overlay" *ngIf="selectedUser">
+  <div class="edit-card">
+    <h3 style="color: #4b0082; text-align: center;">Kullanıcıyı Güncelle</h3>
+    
+    <div class="input-group">
+      <label>Ad</label>
+      <input [(ngModel)]="selectedUser.name" type="text" placeholder="Ad giriniz">
+    </div>
+
+    <div class="input-group">
+      <label>Soyad</label>
+      <input [(ngModel)]="selectedUser.surname" type="text" placeholder="Soyad giriniz">
+    </div>
+
+    <div class="input-group">
+      <label>E-posta</label>
+      <input [(ngModel)]="selectedUser.email" type="email" placeholder="E-posta giriniz">
+    </div>
+
+    <div class="modal-buttons">
+      <button (click)="updateUser()" class="btn-save">Değişiklikleri Kaydet</button>
+      <button (click)="selectedUser = null" class="btn-cancel">İptal</button>
+    </div>
+  </div>
+</div>

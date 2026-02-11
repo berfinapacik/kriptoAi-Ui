@@ -1,0 +1,71 @@
+.home-container {
+  background-color: #673ab7; 
+  
+  /* 🚨 DEĞİŞİKLİK BURADA: */
+  min-height: 100vh; /* En az ekran kadar olsun ama veri artarsa uzasın */
+  height: auto;      /* Sabit yüksekliği kaldırıyoruz */
+  
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  color: white;
+  text-align: center;
+  margin: 0;
+  padding: 0;
+}
+
+.home-container h1 {
+  font-size: 4rem; /* Yazıyı kocaman yapar */
+  margin-bottom: 20px;
+  font-weight: bold;
+}
+
+.home-container p {
+  font-size: 1.5rem;
+  margin-bottom: 30px;
+  opacity: 0.9;
+}
+
+/* Kripto Fiyatlarını Gör Butonu */
+.btn-primary {
+  background-color: white;
+  color: #673ab7;
+  padding: 15px 30px;
+  border: none;
+  border-radius: 50px;
+  font-size: 1.2rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+  text-decoration: none; /* Link alt çizgisini kaldırır */
+}
+
+.btn-primary:hover {
+  transform: scale(1.1); /* Üstüne gelince hafif büyür */
+}
+.button-group {
+  display: flex;
+  gap: 20px; /* Butonlar arası boşluk */
+  margin-top: 20px;
+}
+
+/* Kayıt Ol butonu için farklı bir stil */
+.btn-secondary {
+  background-color: transparent;
+  color: white;
+  padding: 15px 30px;
+  border: 2px solid white;
+  border-radius: 50px;
+  font-size: 1.2rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-decoration: none;
+}
+
+.btn-secondary:hover {
+  background-color: white;
+  color: #673ab7;
+}
